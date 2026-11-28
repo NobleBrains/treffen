@@ -74,6 +74,8 @@ Tests ergänzt? Engine-Version erhöht? Doku/Karte nachgezogen?
   Sichtbare Änderung für Spieler → zusätzlich `bitte-testen`.
 - Passt nicht: konkrete Punkte als Review-Kommentar. Der Autor (oder ein neuer Agent) arbeitet sie ab.
 - Nach neuen Commits auf einem PR mit `review-ok`: Label entfernen, erneut prüfen.
+- CI rot? `gh pr checks <pr>`, Log nur des roten Schritts lesen (`gh run view <id> --log-failed | tail -40`). Hat der Fehler
+  nichts mit dem PR zu tun (Browser-Tests wackeln selten), einmal `gh run rerun <id> --failed`; wackelt er öfter → Issue.
 - Konzeptfrage entdeckt → `entscheidung` am Issue, nicht mergen.
 
 ### 5. Aufgaben finden und schreiben
