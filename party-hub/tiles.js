@@ -278,8 +278,7 @@ const TILE_ACTIONS = {
 
 function scrollStageIntoViewOnPhone() {
     if (window.matchMedia("(max-width: 720px)").matches) {
-        const stage = document.querySelector('[data-tile="stage"]');
-        if (stage) stage.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.scrollTo({ top: 0, behavior: "smooth" });
     }
 }
 
