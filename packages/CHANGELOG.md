@@ -25,6 +25,17 @@ Engine – es gibt keine „alten Stände“ einzelner Spiele, solange die CI gr
 
 ---
 
+## 2.7.1 – 2026-12-02
+
+Touch-Fix für iOS/Handy beim Gedrückthalten (z. B. Würfelbecher):
+
+- **Keine iOS-Lupe / Textauswahl auf dem Spieltisch**: `app.css` und `tabletop.css` setzen `-webkit-user-select: none`,
+  `-webkit-touch-callout: none`, `touch-action: none` und `overscroll-behavior: none` (Eingabefelder bleiben normal
+  auswählbar); `TableScene` blockiert `touchstart`-, `selectstart`- und `contextmenu`-Defaults direkt auf dem
+  WebGL-Canvas. Wirkt für alle Spieltisch-Spiele.
+
+---
+
 ## 2.7.0 – 2026-11-27
 
 Tischgespräch – was am echten Tisch nebenbei passiert. In jedem Spiel mit `startTable`, ohne Spielcode.
