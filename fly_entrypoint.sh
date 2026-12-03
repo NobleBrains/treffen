@@ -56,6 +56,12 @@ if [ -f /app/maumau/games/maumau/server/main.py ]; then
     cd /app/maumau && PORT=8098 HOST=0.0.0.0 python3 games/maumau/server/main.py &
 fi
 
+# 4f. Monopoly am Tisch (Python on port 8094)
+if [ -f /app/monopoly2/games/monopoly2/server/main.py ]; then
+    echo "Starting monopoly2..."
+    cd /app/monopoly2 && PORT=8094 HOST=0.0.0.0 MONOPOLY_ASSETS=/app/monopoly/static/assets python3 games/monopoly2/server/main.py &
+fi
+
 # 5. Codenames (Python on port 5000)
 if [ -d /app/codenames/codenames ]; then
     echo "Starting codenames..."

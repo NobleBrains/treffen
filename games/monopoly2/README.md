@@ -16,7 +16,8 @@ echte Geldscheine, Miete nur auf Verlangen, Handel nur im eigenen Zug. Handy-Bed
 | Pleite | Figur in die rote Schachtel |
 
 **Es fehlt noch:** Versteigerung (5-Sekunden-Hammer, braucht Timer in der Engine), Häuser/Hotels, Hypothek, Ereignis- und
-Gemeinschaftskarten, Gefängnis, mehr als 4 Plätze, Figurenwahl, Klänge, Handy, Hub.
+Gemeinschaftskarten, Gefängnis, mehr als 4 Plätze, Figurenwahl, Klänge, Handy.
+Im Hub als „Monopoly am Tisch“ unter `/monopoly2/` (läuft im `games-server`, im Komplett-Image auf Port 8094).
 Ohne Häuser geht kaum jemand pleite – Hausregel „Spieldauer“ in Runden.
 
 ```bash
