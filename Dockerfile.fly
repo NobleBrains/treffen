@@ -93,6 +93,12 @@ COPY games/uno/client ./client
 WORKDIR /app/skribbl
 COPY --from=skribbl-builder /scribblers ./scribblers
 
+# 3b. Skribbol (eigene Draw-Engine, FastAPI + WebSocket)
+WORKDIR /app/skribbol
+COPY games/skribbol/requirements.txt ./
+RUN pip install --no-cache-dir --break-system-packages -r requirements.txt
+COPY games/skribbol ./
+
 # 4. Monopoly
 WORKDIR /app/monopoly
 COPY games/monopoly/requirements.txt ./
