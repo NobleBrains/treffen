@@ -20,6 +20,12 @@ if [ -f /app/skribbl/scribblers ]; then
     cd /app/skribbl && PORT=8081 ROOT_PATH=/skribbl ./scribblers &
 fi
 
+# 3b. Skribbol, eigene Draw-Engine (Python on port 8097)
+if [ -f /app/skribbol/server/main.py ]; then
+    echo "Starting skribbol..."
+    cd /app/skribbol && python3 -m uvicorn server.main:app --host 0.0.0.0 --port 8097 &
+fi
+
 # 3. UNO (Node.js on port 8085)
 if [ -f /app/uno/build/build.js ]; then
     echo "Starting uno..."
