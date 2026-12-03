@@ -22,6 +22,19 @@ http://localhost:8000
 
 ---
 
+## 🐳 Fertiges Image (Unraid, NAS, Docker)
+
+Alle Spiele in einem Container, bei jedem Push auf `main` neu gebaut (nur `linux/amd64`):
+
+```bash
+docker run -d -p 8000:8080 ghcr.io/noblebrains/treffen:latest
+```
+
+Danach `http://<Server>:8000` öffnen. Damit Konten ein Update überstehen, zusätzlich einen Ordner einbinden:
+`-v /pfad/auf/dem/server:/app/party-server/data`. Einen bestimmten Stand gibt es als `:sha-<7-stelliger Commit>`.
+
+---
+
 ## 🌐 Mit No-IP Domain & HTTPS starten
 
 ```bash

@@ -67,6 +67,7 @@ Lokal kaum Tests – abgesichert durch die Browser-Tests über den Hub in der CI
 ## Infrastruktur & Deployment
 - **Compose** `docker-compose.yml` (+ `docker-compose.caddy.yml` für HTTPS), `./start.sh` (erzeugt `TREFFEN_TICKET_SECRET` in `.env`), `./stop.sh`.
 - **Fly.io** `Dockerfile.fly`, `fly_entrypoint.sh`, `fly_nginx.conf`, `fly.toml`; Deploy per Workflow `.github/workflows/deploy-fly.yml` (Fynn).
+- **GHCR** `.github/workflows/publish-ghcr.yml` baut `Dockerfile.fly` bei jedem Push auf `main` → `ghcr.io/noblebrains/treffen:latest` (+ `:sha-…`).
 - **Unraid** `scripts/unraid-update.sh`. Mac mini: `AGY_INSTRUCTIONS.md`.
 - **CI** `.github/workflows/tests.yml`: Jobs `monopoly`, `hub`, `tabletop` (inkl. Browser), `build` (Images, `nginx -t`, alle Spiele über den Hub).
   `review-gate.yml`: PR braucht Label `review-ok`.
