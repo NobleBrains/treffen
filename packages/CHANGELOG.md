@@ -25,6 +25,25 @@ Engine – es gibt keine „alten Stände“ einzelner Spiele, solange die CI gr
 
 ---
 
+## 2.8.0 – 2026-12-03
+
+Anfassen statt Knöpfe – Geldscheine, Antippen, Karten lesen, Becher weitergeben. Erstes Spiel damit: `games/monopoly2` (Prototyp).
+Alles optional, bestehende Spiele laufen unverändert.
+
+- **Geldscheine** (`tabletop_server.money`, `MoneyLayer`): Regeln rechnen mit Beträgen, auf dem Tisch liegen Scheine (`split`).
+  Felder mit `zone: "money"`, Ansicht `money` + `pays`; ziehen = ein Schein, antippen = passender Betrag (`exact`) oder ein
+  Schein. Ereignis `MONEY_MOVED`: Scheine fliegen sichtbar. Eigene Summe steht neben dem eigenen Geld.
+- **Antippen von Feldern** (`taps`, `TapLayer`) → Aktion an die Regeln, ohne Knopf.
+- **Karten lesen**: `layout.board.inspect` – offene Karte antippen = groß vor der Kamera. Züge mit `select: true` heben die
+  Karte erst hoch, ein Tipp auf ein Ziel legt sie ab.
+- **Becher weitergeben**: `can_pass` → Becher antippen oder wegziehen schickt die Aktion `pass`.
+- **Eingreifen außerhalb des Zugs ohne Hinweis**: `anytime: true` – `moves` gelten auch für Plätze, die nicht in `to_move` stehen.
+- Felder mit `share: true` (mehrere Figuren nebeneinander, `angle` dreht sie), `r` (Fangradius); Züge mit `walk: true` laufen
+  auch beim Antippen Feld für Feld.
+- `bot_pause(room, seat, action)`: Computer wartet, damit Menschen noch eingreifen können.
+- `startTable({tableSize, noteUrl})`.
+- Dokumentiert: Der Würfelbecher ist frei bei `phase: "roll"` und `rolls_left > 0`.
+
 ## 2.7.1 – 2026-12-02
 
 Touch-Fix für iOS/Handy beim Gedrückthalten (z. B. Würfelbecher):

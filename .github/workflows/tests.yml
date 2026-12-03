@@ -67,6 +67,7 @@ jobs:
             games/schach/client/package-lock.json
             games/dame/client/package-lock.json
             games/maumau/client/package-lock.json
+            games/monopoly2/client/package-lock.json
       - run: pip install -r packages/tabletop-server/requirements.txt
       - name: Server-Tests (Sitzplätze, Host, Präsenz, Reconnect)
         working-directory: /tmp
@@ -106,6 +107,12 @@ jobs:
       - name: Mau-Mau-Regeln (Karten, Geheimhaltung, Knöpfe)
         working-directory: /tmp
         run: python -I "$GITHUB_WORKSPACE/games/maumau/tests/test_rules.py"
+      - name: Monopoly-am-Spieltisch-Regeln (Geldscheine, Miete auf Verlangen, Handel)
+        working-directory: /tmp
+        run: python -I "$GITHUB_WORKSPACE/games/monopoly2/tests/test_rules.py"
+      - name: Monopoly-am-Spieltisch-Client (TypeScript-Prüfung + Vite-Build)
+        working-directory: games/monopoly2/client
+        run: npm ci && npm run build
       - name: Mensch-3D-Client (TypeScript-Prüfung + Vite-Build)
         working-directory: games/mensch/client
         run: npm ci && npm run build

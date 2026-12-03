@@ -45,6 +45,11 @@ Vorbild: Commit `e9c89e4` (Mau-Mau). `games/<spiel>/Dockerfile`, Dienst in `dock
 Titelbild `party-hub/assets/cover_<spiel>.jpg` (aus dem echten Tisch: `games/maumau/tests/ui/make_cover.py`),
 `KNOWN_GAME_IDS` in `party-server/server.js`, `start.sh`, Test `party-hub/tests/<spiel>_via_hub.py` + CI-Schritt.
 
+## Monopoly am Spieltisch (neu, Prototyp, nicht im Hub)
+`games/monopoly2/` – eigenständig neu, vom bisherigen Monopoly kommen nur Bilder/Modelle (`/material`, nur gelesen).
+`server/rules.py` (Spielablauf im Dateikopf), `layout.py` (Plätze am Tisch), `board.py` (Felder, Mieten); Client `src/board.ts`
+(Brett, Handelsmatte), `src/pieces.ts`. Stand und Fahrplan: `games/monopoly2/README.md`. Port 8099.
+
 ## Monopoly 3D
 - **Server** `games/monopoly/server/`: `main.py` (API, WebSocket, Raum-Lock, Bot-Treiber, Timer), `game_state.py` (Spiellogik,
   `CARD_TEXTS_DE`), `bot_ai.py`, `auth.py` (Ticket-Prüfung, Vorbild), `persistence.py`.
