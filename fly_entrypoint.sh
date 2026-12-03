@@ -62,6 +62,12 @@ if [ -f /app/monopoly2/games/monopoly2/server/main.py ]; then
     cd /app/monopoly2 && PORT=8094 HOST=0.0.0.0 MONOPOLY_ASSETS=/app/monopoly/static/assets python3 games/monopoly2/server/main.py &
 fi
 
+# 4g. CS2-Inventar (Node 24 on port 3010 + PostgreSQL)
+if [ -f /app/cs2/allinone.sh ]; then
+    echo "Starting cs2..."
+    sh /app/cs2/allinone.sh &
+fi
+
 # 5. Codenames (Python on port 5000)
 if [ -d /app/codenames/codenames ]; then
     echo "Starting codenames..."

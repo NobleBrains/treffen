@@ -310,6 +310,17 @@ const partyState = {
             minutes: 30,
             spectators: true,
             embedUrl: "/monopoly2/"
+        },
+        cs2: {
+            id: "cs2",
+            title: "CS2-Inventar",
+            icon: "🔫",
+            minPlayers: 1,
+            maxPlayers: 12,
+            desc: "Counter-Strike-Kisten öffnen, Skins und Messer zusammenstellen, Sticker kleben und Loadouts bauen. Jeder hat sein eigenes Inventar, besonders seltene Funde sehen alle.",
+            cover: "assets/cover_cs2.jpg",
+            minutes: 15,
+            embedUrl: "/cs2/"
         }
     },
     isVotingActive: false,
@@ -323,7 +334,8 @@ const partyState = {
         mensch: 0,
         schach: 0,
         maumau: 0,
-        monopoly2: 0
+        monopoly2: 0,
+        cs2: 0
     },
     userVotedGame: null,
     selectedGameId: null, // was die Bühne zeigt (nur lokal)
@@ -2139,6 +2151,8 @@ function getGameUrl(game, lobbyId) {
         return `/maumau/?room=${encodeURIComponent(ROOM_CODE)}&name=${encodeURIComponent(userName)}${gameTicketFragment()}`;
     } else if (game.id === "monopoly2") {
         return `/monopoly2/?room=${encodeURIComponent(ROOM_CODE)}&name=${encodeURIComponent(userName)}${gameTicketFragment()}`;
+    } else if (game.id === "cs2") {
+        return `/cs2/hub${gameTicketFragment()}`;
     } else if (game.id === "price_guess") {
         return `/price-guess/?room=${encodeURIComponent(ROOM_CODE)}&name=${encodeURIComponent(userName)}${gameTicketFragment()}`;
     }
@@ -2156,7 +2170,7 @@ function startGameView(game, lobbyId) {
     const hudStatus = document.getElementById("hudStatus");
     if (hudStatus) hudStatus.innerText = `${partyState.players.length} im Raum`;
 
-    if (game.id === "skribbol_v2" || game.id === "skribbol" || game.id === "uno" || game.id === "codenames" || game.id === "monopoly" || game.id === "mensch" || game.id === "schach" || game.id === "maumau" || game.id === "monopoly2" || game.id === "price_guess") {
+    if (game.id === "skribbol_v2" || game.id === "skribbol" || game.id === "uno" || game.id === "codenames" || game.id === "monopoly" || game.id === "mensch" || game.id === "schach" || game.id === "maumau" || game.id === "monopoly2" || game.id === "cs2" || game.id === "price_guess") {
         iframe.src = getGameUrl(game, lobbyId);
     } else {
         iframe.srcdoc = `
@@ -2319,7 +2333,8 @@ const SLOT_GAMES = [
     { id: "mensch",      title: "Mensch ärgere dich nicht", icon: "🎲" },
     { id: "schach",      title: "Schach",          icon: "♟️" },
     { id: "maumau",      title: "Mau-Mau",         icon: "🂡" },
-    { id: "monopoly2",   title: "Monopoly am Tisch", icon: "🏠" }
+    { id: "monopoly2",   title: "Monopoly am Tisch", icon: "🏠" },
+    { id: "cs2",         title: "CS2-Inventar",    icon: "🔫" }
 ];
 
 let isSlotSpinning = false;

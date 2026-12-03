@@ -62,6 +62,7 @@ Titelbild `party-hub/assets/cover_<spiel>.jpg` (aus dem echten Tisch: `games/mau
 skribbl `games/skribbl/` (Go; Ticket/Avatar `internal/game/hubticket.go`) · UNO `games/uno/` (Node/TS) · Codenames
 `games/codenames/` (Flask) · Guess The Price `games/guess-the-price/apps/{client,server}` (Ticket
 `apps/server/src/domain/hub/hub-ticket.ts`, Produktfotos + Lizenzen `apps/client/public/products/QUELLEN.md`).
+CS2-Inventar `games/cs2/` (React Router, PostgreSQL; was angepasst ist: Kopf der `README.md`).
 Lokal kaum Tests – abgesichert durch die Browser-Tests über den Hub in der CI.
 
 ## Infrastruktur & Deployment
