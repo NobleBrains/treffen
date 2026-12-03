@@ -14,6 +14,14 @@ services:
     environment:
       # Signiert Spiel-Tickets (Host-Nachweis). start.sh legt den Wert in .env an.
       - TREFFEN_TICKET_SECRET=${TREFFEN_TICKET_SECRET:-}
+      # Optional: kommagetrennte Usernamen, die automatisch Admin-Rechte bekommen
+      - TREFFEN_ADMIN_USERS=${TREFFEN_ADMIN_USERS:-}
+      - TREFFEN_DATA_DIR=/app/data
+      # Eigene Proxys vor dem Server (1 = Hub-Nginx; mit Caddy 2, siehe docker-compose.caddy.yml)
+      - TREFFEN_PROXY_HOPS=${TREFFEN_PROXY_HOPS:-1}
+    volumes:
+      # Optionale Accounts, Avatare & Sessions – überstehen Neustart und Update
+      - ./data/party-server:/app/data
     ports:
       - "3001:3001"
     networks:
