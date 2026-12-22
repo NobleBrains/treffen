@@ -118,6 +118,7 @@ export function setupNotes(app: TableApp): void {
             }).join(''));
         }
         html += '</div><footer>Nur du siehst das. Feld auf der Karte: Rechtsklick oder lange drücken = eigene Marke.</footer>';
+        panel.classList.toggle('fertig', !!p.solution);
         const list = panel.querySelector('.fs-list'), top = list?.scrollTop ?? 0;
         panel.innerHTML = html;
         panel.querySelector('.fs-list')!.scrollTop = top;

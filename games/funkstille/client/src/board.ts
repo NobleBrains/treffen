@@ -9,6 +9,10 @@ import { createProbe, createRadio, createStone, type Radio } from './tokens';
 import { isDead, playOf, seatColor, type FunkPlay } from './model';
 
 const WAVE_SEC = 0.5;
+/** Plätze der Steine rund um die Feldmitte in Grad (90 = vorn); hinten bleibt frei fürs Bauwerk */
+const SLOTS = [60, 120, 8, 172, 217, 323];
+/** Der Finder steht immer auf dem Feld der Sonde: sie schwebt gut sichtbar über seinem Wagen */
+const PROBE_Y = 0.5;
 
 function dispose(o: THREE.Object3D): void {
     o.traverse(x => {
@@ -116,8 +120,8 @@ export class FunkBoard implements BoardHandle {
         for (const [k, m] of this.stones) if (!want.has(k)) { this.object.remove(m); dispose(m); this.stones.delete(k); }
         for (const [k, w] of want) {
             if (this.stones.has(k)) continue;
-            const m = createStone(seatColor(s, w.seat), w.yes), a = w.seat * Math.PI / 3;      // fester Platz je Station
-            const R = this.layout.board!.spacing! * 0.335;
+            const m = createStone(seatColor(s, w.seat), w.yes), a = SLOTS[w.seat % 6] * Math.PI / 180;      // fester Platz je Station
+            const R = this.layout.board!.spacing! * 0.35;
             m.position.copy(this.at(w.field)).add(new THREE.Vector3(Math.cos(a) * R, 0, Math.sin(a) * R));
             this.object.add(m);
             this.stones.set(k, m);
@@ -185,15 +189,17 @@ export class FunkBoard implements BoardHandle {
             new THREE.MeshBasicMaterial({ color: '#9dffc0', transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
         g.add(object, beam);
         this.object.add(g);
+        object.scale.setScalar(1.5);
+        object.position.y = PROBE_Y;
         if (this.fresh) { chute.visible = false; return; }
         let t = -0.7;
-        object.position.y = 4;
+        object.position.y = PROBE_Y + 4;
         object.visible = beam.visible = false;
         this.ctx.table.addAnimator(dt => {
             t += dt;
             object.visible = t > 0;
             const k = Math.min(1, Math.max(0, t / 1.8));
-            object.position.y = 4 * (1 - k) * (1 - k * 0.3);
+            object.position.y = PROBE_Y + 4 * (1 - k) * (1 - k * 0.3);
             object.rotation.y = (1 - k) * 2.5;
             if (k === 1) {
                 beam.visible = true;

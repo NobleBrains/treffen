@@ -304,7 +304,8 @@ export function createTerrain(l: Layout, map: FunkMap | null, anisotropy: number
         group.add(...props(l, map));
         for (const [kind, list] of Object.entries(map.marks)) for (const f of list) {
             const m = landmark(kind);
-            m.position.set(l.fields[f].x, TILE_Y, l.fields[f].z - corner(S) * 0.66);
+            m.position.set(l.fields[f].x, TILE_Y, l.fields[f].z - corner(S) * 0.76);
+            m.scale.setScalar(0.92);
             group.add(m);
         }
     }

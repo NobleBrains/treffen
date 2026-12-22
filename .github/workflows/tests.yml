@@ -69,6 +69,7 @@ jobs:
           - { spiel: monopoly2, test: monopoly_smoke, tempo: 1, server: tests/ui/fixed_server.py }
           - { spiel: aale, test: aale_smoke, tempo: 5, server: server/main.py }
           - { spiel: funkstille, test: funkstille_smoke, tempo: 5, server: server/main.py }
+          - { spiel: funkstille, test: funkstille_ende, tempo: 5, server: server/main.py, args: "6" }
           - { spiel: monopoly, test: walkthrough, tempo: 1, server: server/main.py, args: desktop --check }
           - { spiel: monopoly, test: walkthrough, tempo: 1, server: server/main.py, args: handy --check }
     env:

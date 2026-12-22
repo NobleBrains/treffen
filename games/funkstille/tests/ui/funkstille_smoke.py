@@ -12,6 +12,7 @@ ARGS = ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"]
 PC = dict(viewport={"width": 1280, "height": 860})
 HANDY = dict(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
 FAILS = []
+LANGE = 30000          # großzügig: ohne Grafikkarte und unter Last dauert ein Bild auch mal Sekunden
 # Bildschirmpunkt eines Feldes
 POS = """f => { const t = __tisch.table, a = __tisch.client.state.layout.fields[f], v = t.camera.position.clone().set(a.x, f.startsWith('radio') ? 0.2 : 0.17, a.z).project(t.camera),
     r = t.renderer.domElement.getBoundingClientRect(); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }"""
@@ -24,20 +25,20 @@ def ok(c, m):
         FAILS.append(m)
 
 
-async def seat(pw, room, name, view):
+async def seat(pw, room, name, view, extra=""):
     b = await pw.chromium.launch(args=ARGS)
     p = await (await b.new_context(locale="de-DE", **view)).new_page()
     p.errs = []
     p.on("pageerror", lambda e: p.errs.append(str(e)))
     p.on("console", lambda m: p.errs.append(m.text) if m.type == "error" else None)
-    await p.goto(f"{BASE}/?room={room}&name={name}")
+    await p.goto(f"{BASE}/?room={room}&name={name}{extra}")
     await p.wait_for_function("window.__tisch && __tisch.client.state && __tisch.client.me", timeout=30000)
     p.tap = p.touchscreen.tap if "has_touch" in view else p.mouse.click
     return b, p
 
 
 async def tap(p, field):
-    await p.wait_for_function("__tisch.pieces.isResting()", timeout=20000)
+    await p.wait_for_function("__tisch.pieces.isResting()", timeout=LANGE)
     x, y = await p.evaluate(POS, field)
     await p.tap(x, y)
     return x, y
@@ -50,11 +51,26 @@ async def turn(p, who, seen):
         here = s["p"]["wagons"][str(s["seat"])]
         free = [m["to"] for m in s["p"]["moves"] if m["to"] not in s["p"]["stones"] and m["to"] not in s["p"]["wagons"].values()]
         to = random.choice(free or [m["to"] for m in s["p"]["moves"]])
-        await tap(p, here)
-        await p.wait_for_timeout(500)
-        await p.tap(*await p.evaluate(POS, to))
+        if who == "pc" and "ziehen" not in seen:              # einmal mit der Maus ziehen, sonst antippen
+            await p.wait_for_function("__tisch.pieces.isResting()", timeout=20000)
+            (x, y), (x2, y2) = await p.evaluate(POS, here), await p.evaluate(POS, to)
+            await p.mouse.move(x, y)
+            await p.mouse.down()
+            for i in range(1, 9):
+                await p.mouse.move(x + (x2 - x) * i / 8, y + (y2 - y) * i / 8)
+                await p.wait_for_timeout(40)
+            await p.mouse.up()
+            seen.add("ziehen")
+        else:
+            await tap(p, here)
+            try:
+                await p.wait_for_function(f"__tisch.pieces.selectedId() === 'wagen-{s['seat']}'", timeout=LANGE)
+            except Exception:
+                ok(False, f"{who}: Messwagen auf {here} antippen wählt ihn aus")
+                return
+            await p.tap(*await p.evaluate(POS, to))
         try:
-            await p.wait_for_function(f"__tisch.client.state.play.wagons['{s['seat']}'] === '{to}'", timeout=8000)
+            await p.wait_for_function(f"__tisch.client.state.play.wagons['{s['seat']}'] === '{to}'", timeout=LANGE)
             seen.add("fahren")
         except Exception:
             ok(False, f"{who}: Messwagen {here} → {to}")
@@ -67,7 +83,7 @@ async def turn(p, who, seen):
         before = await p.evaluate("Object.values(__tisch.client.state.play.stones).reduce((n, x) => n + Object.keys(x).length, 0)")
         await tap(p, calls[0]["field"])
         try:
-            await p.wait_for_function(f"Object.values(__tisch.client.state.play.stones).reduce((n, x) => n + Object.keys(x).length, 0) > {before}", timeout=8000)
+            await p.wait_for_function(f"Object.values(__tisch.client.state.play.stones).reduce((n, x) => n + Object.keys(x).length, 0) > {before}", timeout=LANGE)
             seen.add("funken")
         except Exception:
             ok(False, f"{who}: Funkgerät {calls[0]['field']} antippen")
@@ -79,7 +95,7 @@ async def turn(p, who, seen):
         at = random.choice([t["at"] for t in s["p"]["taps"]])
         await tap(p, at)
         try:
-            await p.wait_for_function(f"__tisch.client.state.play.stones['{at}']?.['{s['seat']}'] === 0", timeout=8000)
+            await p.wait_for_function(f"__tisch.client.state.play.stones['{at}']?.['{s['seat']}'] === 0", timeout=LANGE)
             seen.add("ausschließen")
         except Exception:
             ok(False, f"{who}: Feld {at} ausschließen")
@@ -92,7 +108,7 @@ async def main():
     async with async_playwright() as pw:
         room = f"FUNK{random.randint(1000, 9999)}"
         b1, pc = await seat(pw, room, "Anna", PC)
-        b2, handy = await seat(pw, room, "Ben", HANDY)
+        b2, handy = await seat(pw, room, "Ben", HANDY, "&raum=0")       # ein Browser ohne Zimmer: schneller
         await pc.evaluate("__tisch.client.addBot(2)")
         await pc.wait_for_function("__tisch.client.state.members.length === 3")
         await pc.wait_for_timeout(600)
@@ -142,7 +158,7 @@ async def main():
                 break
             await pc.wait_for_timeout(500)
         for who, x in seen.items():
-            ok({"fahren", "funken"} <= x, f"{who}: mit Klick bzw. Tipp gespielt: {', '.join(sorted(x))}")
+            ok({"fahren", "funken"} | ({"ziehen"} if who == "pc" else set()) <= x, f"{who}: mit Klick bzw. Tipp gespielt: {', '.join(sorted(x))}")
         ok(any("ausschließen" in x for x in seen.values()), "nach Rauschen ein Feld ausgeschlossen")
         await pc.wait_for_timeout(1500)
         await pc.screenshot(path=f"{OUT}/funkstille_pc_spiel.png")

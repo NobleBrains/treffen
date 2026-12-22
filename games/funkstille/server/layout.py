@@ -17,7 +17,7 @@ from tabletop_server.seating import seating
 SPACING = 0.84
 SEAT_NAMES = ["Rot", "Blau", "Gelb", "Lila", "Orange", "Türkis"]
 SEAT_COLORS = ["#e0483e", "#2f6fe0", "#f4c22b", "#9a4fd0", "#f28a1e", "#12b3a6"]
-HAND_INSET, HAND_RIGHT = 1.75, 0.0
+HAND_INSET, HAND_RIGHT = 1.75, -2.5       # links neben dem Namensschild
 RADIO_CORNER = (4.75, 3.65)      # freie Ecken neben dem Sechseck: auch am Handy im Bild
 RADIO_RIGHT = 1.95               # sitzt schon jemand anderes näher an der Ecke: rechts neben der eigenen Karte
 SEATING = {4: seating(4), 6: seating(6)}

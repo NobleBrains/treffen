@@ -70,6 +70,8 @@ for n, lay in LAYOUTS.items():
     ok(all(math.dist((a["x"], a["z"]), (fs[h]["x"], fs[h]["z"])) > 1.1 for a in radios for h in NAMES), f"{n} Plätze: Funkgeräte stehen neben der Karte")
     ok(all(math.dist((a["x"], a["z"]), (b["x"], b["z"])) > 1.4 for i, a in enumerate(radios) for b in radios[:i]), "… und nicht ineinander")
     ok(all(math.dist((a["x"], a["z"]), (fs[f"hand-{s}"]["x"], fs[f"hand-{s}"]["z"])) > 1.0 for a in radios for s in range(n)), "… und nicht auf Handkarten")
+    ok(all(math.dist((fs[f"hand-{s}"]["x"], fs[f"hand-{s}"]["z"]), (p["x"], p["z"])) > 2.4 for s in range(n) for p in SEATING[n].spots),
+       "Hinweiskarten verdecken kein Namensschild")
     ok(all(abs(f["x"]) < half_w and abs(f["z"]) < half_d for k, f in fs.items() if k != "box"), "alles liegt auf dem Tisch")
 
 print("== Aufbau ==")

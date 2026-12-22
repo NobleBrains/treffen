@@ -91,8 +91,8 @@ export function createStone(color: string, yes: boolean): THREE.Mesh {
     if (yes) { top.emissive.set('#ffffff'); top.emissiveMap = top.map; top.emissiveIntensity = 0.35; }
     const side = mat(yes ? color : '#1a2025');
     const m = yes
-        ? new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.135, 0.075, 28).rotateY(Math.PI / 2).translate(0, 0.0375, 0), [side, top, side])
-        : new THREE.Mesh(new THREE.BoxGeometry(0.215, 0.075, 0.215).translate(0, 0.0375, 0), [side, side, top, side, side, side]);
+        ? new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.12, 0.075, 28).rotateY(Math.PI / 2).translate(0, 0.0375, 0), [side, top, side])
+        : new THREE.Mesh(new THREE.BoxGeometry(0.195, 0.075, 0.195).translate(0, 0.0375, 0), [side, side, top, side, side, side]);
     m.castShadow = true;
     return m;
 }

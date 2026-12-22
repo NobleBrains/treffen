@@ -31,11 +31,13 @@ Hausregeln: Reichweite, Reserveakkus, Rauschen zu Beginn, verneinte Hinweise, mi
 ## Gut zu wissen
 - Die Landschaft wechselt je Partie und steht deshalb in `play.map`, nicht im Layout. Das Brett zeichnet nur bei neuer Karte neu.
 - `room.game["own"]` und `["goal"]` sind geheim. Neue Felder im Spielstand gehen erst hinaus, wenn `view` sie nennt; `NOTE.you` geht an alle.
-- Ausgewogenheit (Computer „normal“, je 600 Partien): 2–4 Züge je Spieler. Zu sechst sind die Plätze nicht gleich stark, siehe unten.
+- Ausgewogenheit (nur Computer gegeneinander, nicht mit Menschen gemessen): im Mittel 2–4 Züge je Spieler. „Leicht“ gewinnt gegen zwei
+  „schwere“ 21 % der Partien (gleich stark wären 33 %). Wie viele Felder der eigene Hinweis hat, verschiebt die Chancen nur wenig.
 
 ## Testen
 `python games/funkstille/server/main.py` (Port 8102), Client `games/funkstille/client` (`npm run build`).
-`python -I games/funkstille/tests/test_landkarte.py`, `… test_rules.py`, Browser `tests/ui/funkstille_smoke.py`.
+`python -I games/funkstille/tests/test_landkarte.py`, `… test_rules.py`, Browser: `tests/ui/funkstille_smoke.py`
+(PC und Handy mit echten Klicks, Ziehen, Tipps) und `tests/ui/funkstille_ende.py` (`4`, `6` oder `handy`: Spielende und „Neue Suche“).
 
 ## Offen
 - Playtest mit Menschen: Partielänge, Verständlichkeit der Hinweise, Standardwerte der Hausregeln.

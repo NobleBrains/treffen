@@ -37,13 +37,17 @@
 @media (max-width: 700px), (max-aspect-ratio: 4/5) {
     .fs-notes, .im-hub .fs-notes { top: auto; left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); width: auto; height: 46vh; padding: 10px; }
     .fs-notes footer { display: none; }
+    /* Spielende am Handy: nur die Auflösung, für die Liste wäre kein Platz mehr */
+    .fs-notes.fertig :is(.fs-rest, .fs-head, .fs-list) { display: none; }
+    .fs-notes.fertig .fs-own { overflow-y: auto; touch-action: pan-y; }
     .fs-cell { width: 38px; }
     .fs-chip { bottom: max(84px, calc(env(safe-area-inset-bottom) + 80px)); }
 }
 
 /* Spielende: Karte und Sonde bleiben sichtbar, das Ergebnis erscheint oben, sobald die Sonde gelandet ist */
-.gameover { inset: 0 0 auto 0; padding-top: max(64px, env(safe-area-inset-top)); background: none; backdrop-filter: none; place-items: start center; align-items: flex-start; pointer-events: none; animation: fs-spaet 0.4s 2.6s both; }
+.gameover { inset: 0 0 auto 0; padding-top: 112px; background: none; backdrop-filter: none; place-items: start center; align-items: flex-start; pointer-events: none; animation: fs-spaet 0.4s 2.6s both; }
 .gameover-card { pointer-events: auto; padding: 14px 22px; }
 .fs-offen .gameover { right: 368px; }
 @keyframes fs-spaet { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
-@media (max-width: 700px), (max-aspect-ratio: 4/5) { .fs-offen .gameover { right: 0; } }
+/* Handy: solange die Auflösung offen ist, bleibt der Platz darüber für die Karte */
+@media (max-width: 700px), (max-aspect-ratio: 4/5) { .fs-offen .gameover { display: none; } }
