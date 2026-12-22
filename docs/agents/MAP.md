@@ -53,6 +53,11 @@ Im Hub (`window.parent !== window` → Klasse `im-hub`) zeigt ein Spiel Name und
 `games/aale/` – `server/layout.py` (10×10-Brett, Lage der Rolltreppen und Aale), `server/rules.py`, Client `src/board.ts` (gemaltes Brett).
 Einzeln Port 8101, Komplett-Image intern 8093. Tests: `tests/test_rules.py`, `tests/ui/aale_smoke.py`, `party-hub/tests/aale_via_hub.py`.
 
+## Funkstille (Suchspiel mit geheimen Hinweisen am Spieltisch, noch nicht im Hub)
+`games/funkstille/` – `server/landkarte.py` (Karte, Hinweise als Bitmasken, Rätsel mit genau einer Lösung), `server/rules.py` (Ablauf im
+Dateikopf; `view` zählt einzeln auf, was hinausgeht), `server/funkbot.py` (Computer sieht nur die Ansicht seines Platzes), Client `src/terrain.ts`
+(gemalte Karte je Partie aus `play.map`), `src/board.ts`, `src/notes.ts` (Notizblock, nur im Browser). Einzeln Port 8102.
+
 ## Monopoly am Spieltisch (neu, Prototyp, nicht im Hub)
 `games/monopoly2/` – eigenständig neu, vom bisherigen Monopoly kommen nur Bilder/Modelle (`/material`, nur gelesen).
 `server/rules.py` (Spielablauf im Dateikopf), `layout.py` (Plätze am Tisch), `board.py` (Felder, Mieten); Client `src/board.ts`

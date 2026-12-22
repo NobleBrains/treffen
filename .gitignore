@@ -62,5 +62,8 @@ games/maumau/tests/ui/shots/
 games/monopoly2/static/
 games/monopoly2/data/
 games/aale/static/
+games/funkstille/static/
+games/funkstille/tests/ui/shots/
 games/aale/data/
+games/funkstille/data/
 games/monopoly2/tests/ui/shots/
