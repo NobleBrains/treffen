@@ -18,7 +18,8 @@ SPACING = 0.84
 SEAT_NAMES = ["Rot", "Blau", "Gelb", "Lila", "Orange", "Türkis"]
 SEAT_COLORS = ["#e0483e", "#2f6fe0", "#f4c22b", "#9a4fd0", "#f28a1e", "#12b3a6"]
 HAND_INSET, HAND_RIGHT = 1.75, 0.0
-RADIO_INSET, RADIO_RIGHT = 1.45, 1.95
+RADIO_CORNER = (4.75, 3.65)      # freie Ecken neben dem Sechseck: auch am Handy im Bild
+RADIO_RIGHT = 1.95               # sitzt schon jemand anderes näher an der Ecke: rechts neben der eigenen Karte
 SEATING = {4: seating(4), 6: seating(6)}
 
 
@@ -26,16 +27,32 @@ def hex_xz(q: int, r: int):
     return round(SPACING * (q + r / 2), 4), round(SPACING * r * math.sqrt(3) / 2, 4)
 
 
+def radio_spots(seats: int):
+    """Jedes Funkgerät steht in der Ecke rechts vom eigenen Platz; Plätze in der Tischmitte behalten es bei sich."""
+    out = []
+    for s in range(seats):
+        a, x = SEATING[seats].angle(s), SEATING[seats].spots[s]["x"]
+        if seats == 6 and abs(x) < 1:
+            out.append(SEATING[seats].at(s, 1.45, RADIO_RIGHT))
+            continue
+        # vorn → rechts vorn, links → links vorn, hinten → links hinten, rechts → rechts hinten
+        sx, sz = {0: (1, 1), 90: (-1, 1), 180: (-1, -1), 270: (1, -1)}[round(a) % 360]
+        if seats == 6:
+            sx = 1 if x > 0 else -1
+        out.append((sx * RADIO_CORNER[0], sz * RADIO_CORNER[1]))
+    return out
+
+
 def build_layout(seats: int) -> dict:
     sit = SEATING[seats]
-    fields = {}
+    fields, radios = {}, radio_spots(seats)
     for name, (q, r) in zip(NAMES, AXIAL):
         x, z = hex_xz(q, r)
         fields[name] = {"x": x, "z": z, "kind": "hex", "q": q, "r": SPACING / 2, "share": True}
     for s in range(seats):
         x, z = sit.at(s, HAND_INSET, HAND_RIGHT)
         fields[f"hand-{s}"] = zone(x, z, "hand", owner=s, angle=sit.angle(s))
-        x, z = sit.at(s, RADIO_INSET, RADIO_RIGHT)
+        x, z = radios[s]
         fields[f"radio-{s}"] = {"x": x, "z": z, "kind": "radio", "r": 0.75, "angle": sit.angle(s), "owner": s, "hidden": True}
     fields["box"] = {"x": 0.0, "z": -40.0, "kind": "box", "hidden": True}        # außer Sicht
     pieces = {}

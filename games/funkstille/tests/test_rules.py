@@ -3,6 +3,7 @@
     python -I games/funkstille/tests/test_rules.py
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -12,6 +13,7 @@ sys.path.insert(0, str(ROOT / "games" / "funkstille" / "server"))
 from tabletop_server.conformance import check_game  # noqa: E402
 from tabletop_server.rooms import Room  # noqa: E402
 from landkarte import NAMES, distance  # noqa: E402
+from layout import LAYOUTS, SEATING  # noqa: E402
 from main import GAME  # noqa: E402
 
 fails = []
@@ -59,6 +61,16 @@ def table(test, **kw):
             return r, f
     raise AssertionError("Lage nicht gefunden")
 
+
+print("== Tisch ==")
+for n, lay in LAYOUTS.items():
+    fs = lay["fields"]
+    half_w, half_d = SEATING[n].width / 2, SEATING[n].depth / 2
+    radios = [fs[f"radio-{s}"] for s in range(n)]
+    ok(all(math.dist((a["x"], a["z"]), (fs[h]["x"], fs[h]["z"])) > 1.1 for a in radios for h in NAMES), f"{n} Plätze: Funkgeräte stehen neben der Karte")
+    ok(all(math.dist((a["x"], a["z"]), (b["x"], b["z"])) > 1.4 for i, a in enumerate(radios) for b in radios[:i]), "… und nicht ineinander")
+    ok(all(math.dist((a["x"], a["z"]), (fs[f"hand-{s}"]["x"], fs[f"hand-{s}"]["z"])) > 1.0 for a in radios for s in range(n)), "… und nicht auf Handkarten")
+    ok(all(abs(f["x"]) < half_w and abs(f["z"]) < half_d for k, f in fs.items() if k != "box"), "alles liegt auf dem Tisch")
 
 print("== Aufbau ==")
 r = fresh(3)

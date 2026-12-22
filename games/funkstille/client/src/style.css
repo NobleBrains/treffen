@@ -1,0 +1,49 @@
+.fs-btn {
+    position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(30px, calc(env(safe-area-inset-bottom) + 26px)); z-index: 4;
+    padding: 12px 18px; border: 1px solid rgba(255, 220, 170, 0.25); border-radius: 999px;
+    background: var(--panel); color: var(--ink); font: 700 15px system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(6px);
+}
+.fs-btn[hidden], .fs-notes[hidden], .fs-chip[hidden] { display: none; }
+.fs-notes {
+    position: fixed; z-index: 5; top: 64px; right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); width: 348px;
+    display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 16px;
+    background: rgba(18, 28, 34, 0.95); border: 1px solid rgba(143, 214, 226, 0.22); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45); font-size: 14px;
+}
+.im-hub .fs-notes { top: 12px; }
+.fs-notes button { font: inherit; color: inherit; cursor: pointer; }
+.fs-notes header { display: flex; justify-content: space-between; align-items: center; font-size: 16px; }
+.fs-close { width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.08); }
+.fs-own { display: grid; gap: 4px; }
+.fs-own small, .fs-notes footer { color: rgba(246, 234, 216, 0.66); font-size: 12px; }
+.fs-own button, .fs-rest { text-align: left; padding: 9px 11px; border-radius: 10px; border: 1px solid rgba(255, 211, 77, 0.4); background: rgba(255, 211, 77, 0.12); line-height: 1.3; }
+.fs-rest { border-color: rgba(125, 255, 154, 0.4); background: rgba(125, 255, 154, 0.1); }
+.fs-own button.on { background: rgba(255, 211, 77, 0.34); }
+.fs-rest.on { background: rgba(125, 255, 154, 0.3); }
+.fs-notes i { display: inline-block; width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.65); vertical-align: -2px; }
+.fs-row { display: flex; align-items: stretch; gap: 3px; }
+.fs-head { align-items: center; padding-right: 8px; color: rgba(246, 234, 216, 0.75); font-size: 12px; }
+.fs-head > span:first-child { flex: 1; }
+.fs-head .fs-cell { display: grid; justify-items: center; background: none; }
+.fs-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding-right: 4px; scrollbar-width: thin; }
+.fs-list h4 { margin: 9px 0 3px; font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: #8fd6e2; }
+.fs-list .fs-row { margin-bottom: 3px; }
+.fs-clue { flex: 1; min-width: 0; text-align: left; padding: 7px 8px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.05); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fs-clue small { opacity: 0.5; margin-left: 4px; }
+.fs-row.on .fs-clue, .fs-clue:hover { background: rgba(255, 211, 77, 0.26); }
+.fs-cell { width: 32px; flex: none; padding: 0; border: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.1); }
+.fs-cell.no { background: rgba(214, 74, 62, 0.35); color: #ffb0a6; font-weight: 800; }
+.fs-cell.auto { background: rgba(255, 255, 255, 0.03); color: rgba(255, 255, 255, 0.4); }
+.fs-chip { position: fixed; z-index: 3; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 7px 14px; border-radius: 999px; background: var(--panel); font-size: 14px; pointer-events: none; white-space: nowrap; }
+@media (max-width: 700px), (max-aspect-ratio: 4/5) {
+    .fs-notes, .im-hub .fs-notes { top: auto; left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); width: auto; height: 46vh; padding: 10px; }
+    .fs-notes footer { display: none; }
+    .fs-cell { width: 38px; }
+    .fs-chip { bottom: max(84px, calc(env(safe-area-inset-bottom) + 80px)); }
+}
+
+/* Spielende: Karte und Sonde bleiben sichtbar, das Ergebnis erscheint oben, sobald die Sonde gelandet ist */
+.gameover { inset: 0 0 auto 0; padding-top: max(64px, env(safe-area-inset-top)); background: none; backdrop-filter: none; place-items: start center; align-items: flex-start; pointer-events: none; animation: fs-spaet 0.4s 2.6s both; }
+.gameover-card { pointer-events: auto; padding: 14px 22px; }
+.fs-offen .gameover { right: 368px; }
+@keyframes fs-spaet { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+@media (max-width: 700px), (max-aspect-ratio: 4/5) { .fs-offen .gameover { right: 0; } }
